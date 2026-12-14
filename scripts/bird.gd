@@ -17,6 +17,7 @@ func launch(impulse: Vector2) -> void:
 
 	is_launched = true
 
+	$CollisionShape2D.set_deferred("disabled", false)
 	freeze = false
 	sleeping = false
 

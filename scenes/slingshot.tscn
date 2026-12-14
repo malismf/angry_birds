@@ -13,3 +13,11 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_d67ah")
 
 [node name="Bird" parent="." unique_id=381279835 instance=ExtResource("3_3aosl")]
+
+[node name="ReserveBirds" type="Node2D" parent="."]
+
+[node name="NearBird" parent="ReserveBirds" instance=ExtResource("3_3aosl")]
+position = Vector2(-94, 52)
+
+[node name="FarBird" parent="ReserveBirds" instance=ExtResource("3_3aosl")]
+position = Vector2(-148, 52)
