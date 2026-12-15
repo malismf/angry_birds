@@ -1,4 +1,7 @@
 extends Node2D
+class_name Slingshot
+
+signal bird_launched(projectile: Bird)
 
 @export var max_tension: float = 150.0
 @export var impulse_force: float = 10.0
@@ -45,9 +48,16 @@ func launch_bird() -> void:
 	bird.launch(launch_vector * impulse_force)
 
 
+<<<<<<< Updated upstream
 func _on_bird_launched() -> void:
 	bird = null
 	is_dragging = false
+=======
+func _on_bird_launched(projectile: Bird) -> void:
+	bird = null
+	is_dragging = false
+	bird_launched.emit(projectile)
+>>>>>>> Stashed changes
 	if reserve_birds.is_empty():
 		return
 
@@ -60,4 +70,8 @@ func _on_bird_launched() -> void:
 func _seat_bird(next_bird: Bird) -> void:
 	bird = next_bird
 	bird.global_position = slingshot_center
+<<<<<<< Updated upstream
 	bird.launched.connect(_on_bird_launched, CONNECT_ONE_SHOT)
+=======
+	bird.launched.connect(_on_bird_launched.bind(bird), CONNECT_ONE_SHOT)
+>>>>>>> Stashed changes

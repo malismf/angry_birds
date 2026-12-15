@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dw7c7ru5bnhx6"]
+
+[ext_resource type="Texture2D" uid="uid://bsdptbg1e6m26" path="res://assets/backgrounds/winter/winter_landscape.png" id="1_landscape"]
+[ext_resource type="Texture2D" uid="uid://dqyujwlqfexia" path="res://assets/backgrounds/winter/rowan_short.png" id="2_rowan"]
+[ext_resource type="Texture2D" uid="uid://cki3t3d6ur8fs" path="res://assets/backgrounds/winter/rowan_tall.png" id="3_rowan"]
+
+[node name="WinterBackground" type="Node2D" unique_id=936748291]
+z_index = -2
+
+[node name="Landscape" type="Parallax2D" parent="." unique_id=131339670]
+scroll_scale = Vector2(0.15, 0)
+repeat_size = Vector2(3344, 0)
+
+[node name="Snowfield" type="Sprite2D" parent="Landscape" unique_id=317016795]
+position = Vector2(-260, -288)
+texture = ExtResource("1_landscape")
+centered = false
+
+[node name="SnowfieldMirrored" type="Sprite2D" parent="Landscape" unique_id=775918515]
+position = Vector2(1412, -288)
+texture = ExtResource("1_landscape")
+centered = false
+flip_h = true
+
+[node name="Rowans" type="Parallax2D" parent="." unique_id=1462710417]
+scroll_scale = Vector2(0.85, 0)
+
+[node name="LeftRowan" type="Sprite2D" parent="Rowans" unique_id=1178349214]
+position = Vector2(-106, 310)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("2_rowan")
+centered = false
+
+[node name="RightRowan" type="Sprite2D" parent="Rowans" unique_id=113858107]
+position = Vector2(955, 201)
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("3_rowan")
+centered = false
