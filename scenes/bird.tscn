@@ -6,10 +6,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_6g2ue"]
 radius = 22.0
 
-[node name="Node2D" type="RigidBody2D" unique_id=381279835]
+[node name="Bird" type="RigidBody2D" unique_id=381279835]
 script = ExtResource("1_3po83")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1384328827]
+[node name="BirdSprite" type="Sprite2D" parent="." unique_id=1384328827]
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_kqhkv")
 

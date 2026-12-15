@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b7g0keqbpr2l7"]
+
+[ext_resource type="Texture2D" uid="uid://bsdptbg1e6m26" path="res://assets/backgrounds/winter/winter_landscape.png" id="1_landscape"]
+[ext_resource type="Texture2D" uid="uid://cidcd1776jbt4" path="res://assets/backgrounds/winter/rowan_horizon_deep.png" id="2_horizon"]
+
+[sub_resource type="Shader" id="Shader_snow_fade"]
+code = "shader_type canvas_item;
+
+void fragment() {
+	COLOR.a *= 1.0 - smoothstep(0.94, 1.0, UV.y);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snow_fade"]
+shader = SubResource("Shader_snow_fade")
+
+[node name="WinterBackground" type="Node2D" unique_id=315431094]
+z_index = -2
+
+[node name="Landscape" type="Parallax2D" parent="." unique_id=12335450]
+scroll_scale = Vector2(0.15, 0)
+repeat_size = Vector2(3344, 0)
+
+[node name="Snowfield" type="Sprite2D" parent="Landscape" unique_id=609119529]
+position = Vector2(-260, -288)
+texture = ExtResource("1_landscape")
+centered = false
+
+[node name="SnowfieldMirrored" type="Sprite2D" parent="Landscape" unique_id=1342902152]
+position = Vector2(1412, -288)
+texture = ExtResource("1_landscape")
+centered = false
+flip_h = true
+
+[node name="Rowans" type="Parallax2D" parent="." unique_id=1664782555]
+scroll_scale = Vector2(0.85, 0.85)
+
+[node name="SnowHorizon" type="Sprite2D" parent="Rowans" unique_id=1649375492]
+material = SubResource("ShaderMaterial_snow_fade")
+position = Vector2(-150.00002, 52.243996)
+scale = Vector2(0.820296, 0.820296)
+texture = ExtResource("2_horizon")
+centered = false
