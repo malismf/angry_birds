@@ -32,5 +32,45 @@ custom_minimum_size = Vector2(220, 42)
 layout_mode = 2
 text = "Выход"
 
+[node name="LevelSelect" type="VBoxContainer" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/LevelSelect"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Выбор уровня"
+horizontal_alignment = 1
+
+[node name="LevelButtons" type="HBoxContainer" parent="CenterContainer/LevelSelect"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Level1Button" type="Button" parent="CenterContainer/LevelSelect/LevelButtons"]
+custom_minimum_size = Vector2(68, 42)
+layout_mode = 2
+text = "1"
+
+[node name="Level2Button" type="Button" parent="CenterContainer/LevelSelect/LevelButtons"]
+custom_minimum_size = Vector2(68, 42)
+layout_mode = 2
+text = "2"
+
+[node name="Level3Button" type="Button" parent="CenterContainer/LevelSelect/LevelButtons"]
+custom_minimum_size = Vector2(68, 42)
+layout_mode = 2
+text = "3"
+
+[node name="BackButton" type="Button" parent="CenterContainer/LevelSelect"]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+text = "Назад"
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/LevelSelect/LevelButtons/Level1Button" to="." method="_on_level_button_pressed" binds= [1]]
+[connection signal="pressed" from="CenterContainer/LevelSelect/LevelButtons/Level2Button" to="." method="_on_level_button_pressed" binds= [2]]
+[connection signal="pressed" from="CenterContainer/LevelSelect/LevelButtons/Level3Button" to="." method="_on_level_button_pressed" binds= [3]]
+[connection signal="pressed" from="CenterContainer/LevelSelect/BackButton" to="." method="_on_back_button_pressed"]

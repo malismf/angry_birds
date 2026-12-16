@@ -1,4 +1,5 @@
 extends Node2D
+class_name GameLevel
 
 const AIM_PAN_MIN := Vector2(-96.0, -112.0)
 const AIM_PAN_MAX := Vector2(96.0, 72.0)
@@ -10,14 +11,25 @@ const AIM_FOCUS_OFFSET := Vector2(-60.0, 0.0)
 const PAN_SPEED := 9.0
 const ZOOM_SPEED := 12.0
 
+@export_range(1, 3) var level_number: int = 1
+
 var flight_bird: Bird
 var camera_pan := Vector2.ZERO
 
 @onready var slingshot: Slingshot = $Slingshot
 @onready var camera: Camera2D = $FlightCamera
+@onready var level_blocks: LevelBlocks = $LevelBlocks
+
+
+func _ready() -> void:
+	level_blocks.build(level_number)
 
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("open_menu"):
+		get_tree().change_scene_to_file("res://scenes/ui/menu_ui.tscn")
+		return
+		
 	var is_aiming := slingshot.is_dragging and is_instance_valid(slingshot.bird)
 	var target_pan: Vector2
 	if is_aiming:
@@ -41,6 +53,7 @@ func _process(delta: float) -> void:
 	camera.zoom = Vector2.ONE * zoom_level
 	camera.position = camera_position
 	camera.force_update_scroll()
+	
 
 
 func _flight_pan_target() -> Vector2:

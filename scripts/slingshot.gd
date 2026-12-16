@@ -3,6 +3,13 @@ class_name Slingshot
 
 signal bird_launched(projectile: Bird)
 
+const BIRD_SCENE := preload("res://scenes/bird.tscn")
+const RESERVE_START := Vector2(-94.0, 52.0)
+const RESERVE_SPACING := 54.0
+const RESERVE_COLUMNS := 2
+
+@export var total_birds: int = 3
+
 @export var max_tension: float = 150.0
 @export var impulse_force: float = 10.0
 
@@ -15,8 +22,20 @@ var drag_origin_on_screen: Vector2
 
 func _ready() -> void:
 	slingshot_center = global_position
-	reserve_birds.assign($ReserveBirds.get_children())
-	_seat_bird($Bird)
+	var first_bird: Bird = $Bird
+	if total_birds <= 0:
+		first_bird.queue_free()
+		return
+
+	var reserve_container: Node2D = $ReserveBirds
+	for index in range(total_birds - 1):
+		var reserve_bird := BIRD_SCENE.instantiate() as Bird
+		var column := index % RESERVE_COLUMNS
+		var row := floori(float(index) / RESERVE_COLUMNS)
+		reserve_bird.position = RESERVE_START - Vector2(column, row) * RESERVE_SPACING
+		reserve_container.add_child(reserve_bird)
+		reserve_birds.append(reserve_bird)
+	_seat_bird(first_bird)
 
 
 func _input(event: InputEvent) -> void:

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8glfv35xxnuv"]
 
-[ext_resource type="Texture2D" path="res://assets/slingshot_snow.png" id="1_d67ah"]
+[ext_resource type="Texture2D" uid="uid://ebb2jqyt3pd5" path="res://assets/slingshot_snow.png" id="1_d67ah"]
 [ext_resource type="Script" uid="uid://3ngmq5f8tbra" path="res://scripts/slingshot.gd" id="1_fipy2"]
 [ext_resource type="PackedScene" uid="uid://b1djb51w1sbk2" path="res://scenes/bird.tscn" id="3_3aosl"]
 
@@ -14,10 +14,4 @@ texture = ExtResource("1_d67ah")
 
 [node name="Bird" parent="." unique_id=381279835 instance=ExtResource("3_3aosl")]
 
-[node name="ReserveBirds" type="Node2D" parent="."]
-
-[node name="NearBird" parent="ReserveBirds" instance=ExtResource("3_3aosl")]
-position = Vector2(-94, 52)
-
-[node name="FarBird" parent="ReserveBirds" instance=ExtResource("3_3aosl")]
-position = Vector2(-148, 52)
+[node name="ReserveBirds" type="Node2D" parent="." unique_id=1459083148]
