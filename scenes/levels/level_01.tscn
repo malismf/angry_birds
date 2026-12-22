@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_board"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/squirrel.tscn" id="3_squirrel"]
+
+[node name="WoodenCanopy" instance=ExtResource("1_board")]
+total_birds = 3
+
+[node name="Blocks" type="Node2D" parent="."]
+position = Vector2(0, 484)
+
+[node name="Canopy" type="Node2D" parent="Blocks"]
+
+[node name="Step" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(596, -12)
+
+[node name="FrontFoot" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(620, -12)
+
+[node name="BackFoot" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(686, -12)
+
+[node name="FrontSupport" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(620, -60)
+block_shape = 2
+
+[node name="BackSupport" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(686, -60)
+block_shape = 2
+
+[node name="Roof" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(653, -108)
+block_shape = 1
+
+[node name="RoofCap" parent="Blocks/Canopy" instance=ExtResource("2_block")]
+position = Vector2(653, -132)
+
+[node name="Lookout" type="Node2D" parent="Blocks"]
+
+[node name="FrontFoot" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(804, -12)
+
+[node name="BackFoot" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(864, -12)
+
+[node name="Deck" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(834, -36)
+block_shape = 1
+
+[node name="LowerStep" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(888, -12)
+
+[node name="UpperStep" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(888, -36)
+
+[node name="OuterStep" parent="Blocks/Lookout" instance=ExtResource("2_block")]
+position = Vector2(912, -12)
+
+[node name="Squirrels" type="Node2D" parent="."]
+
+[node name="CanopySquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(650, 484)
+
+[node name="LookoutSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(841, 436)

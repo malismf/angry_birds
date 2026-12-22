@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_board"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/squirrel.tscn" id="3_squirrel"]
+[ext_resource type="Resource" path="res://assets/blocks/ice/ice.tres" id="ice"]
+[ext_resource type="Resource" path="res://assets/blocks/stone/stone.tres" id="stone"]
+
+[node name="StoneTower" instance=ExtResource("1_board")]
+total_birds = 3
+
+[node name="Blocks" type="Node2D" parent="."]
+position = Vector2(0, 484)
+
+[node name="Outwork" type="Node2D" parent="Blocks"]
+
+[node name="Foundation" parent="Blocks/Outwork" instance=ExtResource("2_block")]
+position = Vector2(613, -12)
+block_shape = 1
+block_material = ExtResource("stone")
+
+[node name="FrontBlock" parent="Blocks/Outwork" instance=ExtResource("2_block")]
+position = Vector2(601, -36)
+block_material = ExtResource("stone")
+
+[node name="BackBlock" parent="Blocks/Outwork" instance=ExtResource("2_block")]
+position = Vector2(625, -36)
+block_material = ExtResource("stone")
+
+[node name="IceCap" parent="Blocks/Outwork" instance=ExtResource("2_block")]
+position = Vector2(625, -60)
+block_material = ExtResource("ice")
+
+[node name="Tower" type="Node2D" parent="Blocks"]
+
+[node name="StoneFoundation" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(740, -12)
+block_shape = 1
+block_material = ExtResource("stone")
+
+[node name="FrontSupport" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(710, -60)
+block_shape = 2
+
+[node name="BackSupport" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(770, -60)
+block_shape = 2
+
+[node name="LowerDeck" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(740, -108)
+block_shape = 1
+block_material = ExtResource("stone")
+
+[node name="UpperFrontBase" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(716, -132)
+block_material = ExtResource("stone")
+
+[node name="UpperBackBase" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(764, -132)
+block_material = ExtResource("stone")
+
+[node name="UpperFrontBlock" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(716, -156)
+block_material = ExtResource("stone")
+
+[node name="UpperBackBlock" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(764, -156)
+block_material = ExtResource("stone")
+
+[node name="UpperDeck" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(740, -180)
+block_shape = 1
+block_material = ExtResource("stone")
+
+[node name="BackBrace" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(799, -12)
+block_material = ExtResource("stone")
+
+[node name="BackBraceCap" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(799, -36)
+block_material = ExtResource("stone")
+
+[node name="BackStep" parent="Blocks/Tower" instance=ExtResource("2_block")]
+position = Vector2(823, -12)
+block_material = ExtResource("stone")
+
+[node name="RearPlatform" type="Node2D" parent="Blocks"]
+
+[node name="FrontFoot" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(918, -12)
+block_material = ExtResource("ice")
+
+[node name="FrontBase" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(918, -36)
+block_material = ExtResource("ice")
+
+[node name="BackFoot" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(984, -12)
+
+[node name="BackBase" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(984, -36)
+
+[node name="Deck" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(951, -60)
+block_shape = 1
+
+[node name="BackStep" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(1008, -12)
+
+[node name="EdgeBlock" parent="Blocks/RearPlatform" instance=ExtResource("2_block")]
+position = Vector2(984, -84)
+block_material = ExtResource("ice")
+
+[node name="Squirrels" type="Node2D" parent="."]
+
+[node name="TowerBaseSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(740, 460)
+
+[node name="TowerTopSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(736, 292)
+
+[node name="RearSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(947, 412)

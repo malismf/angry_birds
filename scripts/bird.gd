@@ -3,10 +3,16 @@ class_name Bird
 
 signal launched
 
+const REST_SPEED := 32.0
+const REST_DRIFT := 5.0
+const CONTACT_GRACE := 0.1
+
 @export_range(0.0, 10.0, 0.1, "or_greater") var disappear_delay: float = 1.5
 
 var is_launched: bool = false
 var _rest_time: float = 0.0
+var _rest_position := Vector2.ZERO
+var _time_without_contact: float = INF
 
 @onready var _bird_sprite: Sprite2D = $BirdSprite
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
@@ -19,9 +25,22 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not sleeping:
+	if sleeping or get_contact_count() > 0:
+		_time_without_contact = 0.0
+	else:
+		_time_without_contact += delta
+
+	# A stationary bird can stay awake while touching another active body.
+	if not sleeping and (
+		_time_without_contact > CONTACT_GRACE
+		or linear_velocity.length_squared() > REST_SPEED * REST_SPEED
+	):
 		_rest_time = 0.0
 		return
+
+	if _rest_time == 0.0 or global_position.distance_squared_to(_rest_position) > REST_DRIFT * REST_DRIFT:
+		_rest_position = global_position
+		_rest_time = 0.0
 
 	_rest_time += delta
 	if _rest_time >= disappear_delay:

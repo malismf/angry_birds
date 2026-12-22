@@ -1,6 +1,10 @@
 extends CanvasLayer
 
-const GAME_SCENE := preload("res://scenes/main.tscn")
+const LEVEL_SCENES: Array[PackedScene] = [
+	preload("res://scenes/levels/level_01.tscn"),
+	preload("res://scenes/levels/level_02.tscn"),
+	preload("res://scenes/levels/level_03.tscn"),
+]
 
 @onready var start_menu: VBoxContainer = $CenterContainer/VBoxContainer
 @onready var play_button: Button = $CenterContainer/VBoxContainer/PlayButton
@@ -19,11 +23,11 @@ func _on_play_button_pressed() -> void:
 
 
 func _on_level_button_pressed(level_number: int) -> void:
-	var level := GAME_SCENE.instantiate() as GameLevel
-	level.level_number = level_number
-	var error := get_tree().change_scene_to_node(level)
+	var level_index := level_number - 1
+	if level_index < 0 or level_index >= LEVEL_SCENES.size():
+		return
+	var error := get_tree().change_scene_to_packed(LEVEL_SCENES[level_index])
 	if error != OK:
-		level.free()
 		push_error("Could not open level %d (%s)." % [level_number, error_string(error)])
 
 

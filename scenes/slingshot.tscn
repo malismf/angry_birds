@@ -8,9 +8,28 @@
 script = ExtResource("1_fipy2")
 
 [node name="SlingshotSprite" type="Sprite2D" parent="." unique_id=2077028394]
+texture_filter = 4
 position = Vector2(0.048, 21.549)
 scale = Vector2(0.099448, 0.099448)
 texture = ExtResource("1_d67ah")
+
+[node name="Band" type="Line2D" parent="." unique_id=194251853]
+points = PackedVector2Array(-30, -32, 0, -26, 30, -32)
+width = 8.0
+default_color = Color(0.23, 0.115, 0.065, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Surface" type="Line2D" parent="Band" unique_id=704910028]
+points = PackedVector2Array(-30, -32, 0, -26, 30, -32)
+width = 4.5
+default_color = Color(0.69, 0.43, 0.25, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
 
 [node name="Bird" parent="." unique_id=381279835 instance=ExtResource("3_3aosl")]
 

@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/main.tscn" id="1_board"]
+[ext_resource type="PackedScene" path="res://scenes/block.tscn" id="2_block"]
+[ext_resource type="PackedScene" path="res://scenes/squirrel.tscn" id="3_squirrel"]
+[ext_resource type="Resource" path="res://assets/blocks/ice/ice.tres" id="ice"]
+[ext_resource type="Resource" path="res://assets/blocks/stone/stone.tres" id="stone"]
+
+[node name="IceBridge" instance=ExtResource("1_board")]
+total_birds = 3
+
+[node name="Blocks" type="Node2D" parent="."]
+position = Vector2(0, 484)
+
+[node name="Bridge" type="Node2D" parent="Blocks"]
+
+[node name="FrontFoot" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(654, -12)
+block_material = ExtResource("ice")
+
+[node name="FrontBase" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(654, -36)
+block_material = ExtResource("ice")
+
+[node name="FrontSupport" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(654, -84)
+block_shape = 2
+block_material = ExtResource("ice")
+
+[node name="BackFoot" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(720, -12)
+block_material = ExtResource("ice")
+
+[node name="BackBase" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(720, -36)
+block_material = ExtResource("ice")
+
+[node name="BackSupport" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(720, -84)
+block_shape = 2
+block_material = ExtResource("ice")
+
+[node name="StoneSpan" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(687, -132)
+block_shape = 1
+block_material = ExtResource("stone")
+
+[node name="StoneCap" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(687, -156)
+block_material = ExtResource("stone")
+
+[node name="Crate" parent="Blocks/Bridge" instance=ExtResource("2_block")]
+position = Vector2(686, -12)
+
+[node name="Shelter" type="Node2D" parent="Blocks"]
+
+[node name="FrontPost" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(787, -36)
+block_shape = 2
+block_material = ExtResource("ice")
+
+[node name="BackPost" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(853, -36)
+block_shape = 2
+
+[node name="Roof" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(820, -84)
+block_shape = 1
+
+[node name="RoofCap" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(836, -108)
+
+[node name="SnowStep" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(877, -12)
+
+[node name="ApproachStep" parent="Blocks/Shelter" instance=ExtResource("2_block")]
+position = Vector2(755, -12)
+
+[node name="FarPlatform" type="Node2D" parent="Blocks"]
+
+[node name="FrontStep" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(930, -12)
+block_material = ExtResource("ice")
+
+[node name="FrontFoot" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(954, -12)
+
+[node name="BackFoot" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(978, -12)
+
+[node name="BackStep" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(1002, -12)
+block_material = ExtResource("ice")
+
+[node name="FrontBase" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(954, -36)
+
+[node name="BackBase" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(978, -36)
+
+[node name="Deck" parent="Blocks/FarPlatform" instance=ExtResource("2_block")]
+position = Vector2(966, -60)
+block_shape = 1
+
+[node name="Squirrels" type="Node2D" parent="."]
+
+[node name="BridgeSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(686, 460)
+
+[node name="ShelterSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(755, 460)
+
+[node name="FarSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
+position = Vector2(968, 412)

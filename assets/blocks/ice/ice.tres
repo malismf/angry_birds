@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BlockMaterial" format=3]
+
+[ext_resource type="Script" path="res://scripts/block_material.gd" id="1_material"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/cube_intact.png" id="cube_intact"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/cube_cracked.png" id="cube_cracked"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/beam_intact.png" id="beam_intact"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/beam_cracked.png" id="beam_cracked"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/pillar_intact.png" id="pillar_intact"]
+[ext_resource type="Texture2D" path="res://assets/blocks/ice/pillar_cracked.png" id="pillar_cracked"]
+
+[resource]
+resource_name = "Ice"
+script = ExtResource("1_material")
+mass_per_cell = 0.4
+base_health = 130.0
+friction = 0.65
+cube_texture = ExtResource("cube_intact")
+cube_cracked_texture = ExtResource("cube_cracked")
+beam_texture = ExtResource("beam_intact")
+beam_cracked_texture = ExtResource("beam_cracked")
+pillar_texture = ExtResource("pillar_intact")
+pillar_cracked_texture = ExtResource("pillar_cracked")

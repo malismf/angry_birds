@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://6qtrs1b5ivmb"]
+
+[ext_resource type="Script" uid="uid://ci2e8txig11um" path="res://scripts/squirrel.gd" id="1_squirrel"]
+[ext_resource type="Texture2D" uid="uid://cmdw4y8i8f48v" path="res://assets/squirrel_front.png" id="2_squirrel"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_squirrel"]
+radius = 15.0
+height = 34.333336
+
+[node name="Squirrel" type="RigidBody2D" unique_id=1950188888]
+mass = 0.7
+can_sleep = false
+lock_rotation = true
+script = ExtResource("1_squirrel")
+
+[node name="SquirrelSprite" type="Sprite2D" parent="." unique_id=1799172753]
+texture_filter = 4
+position = Vector2(4.5, -22.875)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_squirrel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1724182779]
+position = Vector2(0, -18.75)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CapsuleShape2D_squirrel")
