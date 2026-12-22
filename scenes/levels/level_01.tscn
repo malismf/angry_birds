@@ -9,7 +9,7 @@ total_birds = 3
 next_level = "res://scenes/levels/level_02.tscn"
 
 [node name="Blocks" type="Node2D" parent="."]
-position = Vector2(0, 484)
+position = Vector2(14, 388)
 
 [node name="Canopy" type="Node2D" parent="Blocks"]
 
@@ -59,6 +59,7 @@ position = Vector2(888, -36)
 position = Vector2(912, -12)
 
 [node name="Squirrels" type="Node2D" parent="."]
+position = Vector2(14, -96)
 
 [node name="CanopySquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
 position = Vector2(650, 484)

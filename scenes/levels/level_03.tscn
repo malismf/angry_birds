@@ -10,7 +10,7 @@
 total_birds = 3
 
 [node name="Blocks" type="Node2D" parent="."]
-position = Vector2(0, 484)
+position = Vector2(-30, 388)
 
 [node name="Outwork" type="Node2D" parent="Blocks"]
 
@@ -112,6 +112,7 @@ position = Vector2(984, -84)
 block_material = ExtResource("ice")
 
 [node name="Squirrels" type="Node2D" parent="."]
+position = Vector2(-30, -96)
 
 [node name="TowerBaseSquirrel" parent="Squirrels" instance=ExtResource("3_squirrel")]
 position = Vector2(740, 460)

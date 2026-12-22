@@ -4,11 +4,14 @@
 [ext_resource type="TileSet" uid="uid://cxsbt3n08xb4s" path="res://assets/ground/ground_tileset.tres" id="3_ground"]
 [ext_resource type="PackedScene" uid="uid://8glfv35xxnuv" path="res://scenes/slingshot.tscn" id="4_jyhfs"]
 [ext_resource type="PackedScene" path="res://scenes/winter_background.tscn" id="5_winter"]
-
 [ext_resource type="PackedScene" path="res://scenes/ui/level_result.tscn" id="6_result"]
+[ext_resource type="Texture2D" path="res://assets/ground/snow_hill.png" id="7_hill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6g2ue"]
 size = Vector2(1728, 189)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_hill"]
+points = PackedVector2Array(-240, 0, 240, 0, 372, 96, -372, 96)
 
 [node name="Main" type="Node2D" unique_id=1237774345]
 script = ExtResource("1_sugp2")
@@ -21,6 +24,19 @@ position = Vector2(3, 494)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GroundCollision" unique_id=1646053940]
 position = Vector2(566, 84.5)
 shape = SubResource("RectangleShape2D_6g2ue")
+
+[node name="SnowHill" type="StaticBody2D" parent="."]
+position = Vector2(768, 388)
+
+[node name="Sprite2D" type="Sprite2D" parent="SnowHill"]
+z_index = -1
+texture_filter = 4
+position = Vector2(0, 35)
+scale = Vector2(0.35, 0.3)
+texture = ExtResource("7_hill")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnowHill"]
+shape = SubResource("ConvexPolygonShape2D_hill")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1121674130]
 z_index = -1
