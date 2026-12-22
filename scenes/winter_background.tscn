@@ -37,7 +37,10 @@ scroll_scale = Vector2(0.85, 0.85)
 
 [node name="SnowHorizon" type="Sprite2D" parent="Rowans" unique_id=1649375492]
 material = SubResource("ShaderMaterial_snow_fade")
-position = Vector2(-71, -0.9999962)
+texture_repeat = 3
+position = Vector2(-385.99365, -1)
 scale = Vector2(0.820296, 0.820296)
 texture = ExtResource("2_horizon")
 centered = false
+region_enabled = true
+region_rect = Rect2(-384, 0, 2595, 861)

@@ -8,6 +8,7 @@
 
 [node name="IceBridge" instance=ExtResource("1_board")]
 total_birds = 3
+next_level = "res://scenes/levels/level_03.tscn"
 
 [node name="Blocks" type="Node2D" parent="."]
 position = Vector2(0, 484)

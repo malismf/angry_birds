@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/level_result.gd" id="1_result"]
+
+[node name="LevelResult" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("1_result")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.06, 0.125, 0.54)
+
+[node name="Center" type="CenterContainer" parent="Shade"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Shade/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Margins" type="MarginContainer" parent="Shade/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Buttons" type="VBoxContainer" parent="Shade/Center/Panel/Margins"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Shade/Center/Panel/Margins/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Уровень не пройден!"
+horizontal_alignment = 1
+vertical_alignment = 0
+
+[node name="Next" type="Button" parent="Shade/Center/Panel/Margins/Buttons"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(238, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Следующий уровень"
+
+[node name="Retry" type="Button" parent="Shade/Center/Panel/Margins/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(238, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Попробовать снова"
+
+[node name="Menu" type="Button" parent="Shade/Center/Panel/Margins/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(238, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "В меню"
+
+[connection signal="pressed" from="Shade/Center/Panel/Margins/Buttons/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Shade/Center/Panel/Margins/Buttons/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Shade/Center/Panel/Margins/Buttons/Menu" to="." method="_on_menu_pressed"]

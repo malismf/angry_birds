@@ -24,6 +24,11 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
+func bottom_offset() -> float:
+	var circle := _collision_shape.shape as CircleShape2D
+	return _collision_shape.position.y + circle.radius
+
+
 func _physics_process(delta: float) -> void:
 	if sleeping or get_contact_count() > 0:
 		_time_without_contact = 0.0
